@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rich Text Notes App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>📝Notes</h1>
+
+        <div class="toolbar">
+            <button onclick="format('bold')"><b>B</b></button>
+            <button onclick="format('italic')"><i>I</i></button>
+            <button onclick="format('underline')"><u>U</u></button>
+
+            <input type="color" onchange="setColor(this.value)">
+
+            <select onchange="setFontSize(this.value)">
+                <option value="3">Normal</option>
+                <option value="4">Medium</option>
+                <option value="5">Large</option>
+                <option value="6">Extra Large</option>
+            </select>
+
+            <button onclick="format('insertUnorderedList')">• List</button>
+            <button onclick="format('insertOrderedList')">1. List</button>
+
+            <button class="save-btn" onclick="saveNote()">💾 Save</button>
+        </div>
+
+        <div id="editor" contenteditable="true" class="editor">
+            Start typing your notes here...
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
